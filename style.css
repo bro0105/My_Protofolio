@@ -1,0 +1,138 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { font-family: "Poppins", Arial, sans-serif; background: #0f2027; color: #fff; overflow-x: hidden; }
+img { max-width: 100%; }
+
+/* Animated background: colors change slowly */
+body::before {
+  content: ""; position: fixed; inset: 0; z-index: -1;
+  background: linear-gradient(-45deg, #0f2027, #203a43, #2c5364, #1d1b4b, #4a1d6e, #0b486b);
+  background-size: 400% 400%;
+  animation: colorShift 18s ease infinite;
+}
+@keyframes colorShift {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+@media (prefers-reduced-motion: reduce) { body::before { animation: none; } }
+
+/* Navbar */
+nav {
+  position: fixed; top: 0; left: 0; width: 100%; z-index: 10;
+  display: flex; justify-content: center; align-items: center; gap: 60px;
+  padding: 22px; background: rgba(0,0,0,.35); backdrop-filter: blur(8px);
+}
+.logo {
+  position: absolute; left: 30px; width: 44px; height: 44px; border-radius: 50%;
+  background: #000; display: grid; place-items: center; font-weight: 700; font-size: .9rem;
+}
+.menu-btn { display: none; }
+nav a {
+  font-family: "Syncopate", sans-serif; color: #fff; text-decoration: none;
+  text-transform: uppercase; letter-spacing: 3px; font-size: .95rem;
+}
+nav a:hover { opacity: .6; }
+
+/* Sections */
+section {
+  min-height: 100vh; position: relative; display: flex; align-items: center;
+  padding: 120px 8% 70px;
+}
+#about, #projects { background: rgba(0,0,0,.22); }
+
+.content { position: relative; width: 100%; display: flex; gap: 50px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+.text { flex: 1; min-width: min(300px, 100%); }
+
+h1, h2 { font-family: "Syncopate", sans-serif; text-transform: uppercase; }
+h1 { font-size: clamp(1.8rem, 5.5vw, 4rem); line-height: 1.2; }
+h2 { font-size: clamp(1.5rem, 4.5vw, 3.2rem); margin-bottom: 10px; }
+h3 { font-family: "Syncopate", sans-serif; text-transform: uppercase; margin-bottom: 14px; font-size: 1.3rem; }
+.sub { font-family: "Syncopate", sans-serif; text-transform: uppercase; font-size: 1.1rem; margin-bottom: 20px; }
+p { line-height: 1.8; color: #e9e9f2; margin-bottom: 14px; overflow-wrap: break-word; }
+
+.btn {
+  display: inline-block; margin: 10px 12px 0 0; padding: 12px 28px;
+  border: 2px solid #fff; color: #fff; text-decoration: none;
+  font-family: "Syncopate", sans-serif; font-size: .8rem; letter-spacing: 2px; text-transform: uppercase;
+  transition: .3s;
+}
+.btn.fill { background: #fff; color: #000; }
+.btn:hover { opacity: .75; transform: translateY(-2px); }
+
+/* About */
+.avatar { width: 320px; max-width: 100%; aspect-ratio: 1; object-fit: cover; object-position: 50% 55%; border-radius: 50%; border: 3px solid #fff; background: #222; }
+
+/* Skills */
+#skills { flex-direction: column; justify-content: center; gap: 50px; }
+#skills h2 { position: relative; text-align: center; width: 100%; }
+.skill-row { position: relative; width: 100%; display: flex; gap: 40px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+.logos { display: flex; gap: 24px; }
+.logos img { width: 120px; height: 120px; padding: 18px; border-radius: 50%; background: #fff; object-fit: contain; }
+
+/* Projects */
+.projects-wrap { position: relative; width: 100%; }
+.grid { display: grid; gap: 24px; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); margin-top: 30px; }
+.card { background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.28); border-radius: 14px; padding: 28px; transition: transform .3s; backdrop-filter: blur(4px); }
+.card:hover { transform: translateY(-6px); }
+.tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0; }
+.tags span { border: 1px solid #fff; padding: 4px 14px; border-radius: 20px; font-size: .8rem; }
+.card a { color: #fff; margin-right: 18px; font-weight: 500; }
+
+/* Contact */
+.icons { display: flex; flex-direction: column; gap: 18px; }
+.icons a { width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; }
+.icons img { width: 34px; height: 34px; }
+.tg { background: #229ed9; }
+.xx { background: #000; border: 1px solid #fff; }
+.dc { background: #5865f2; }
+.contact-info p a { color: #fff; }
+
+footer { text-align: center; padding: 24px; background: rgba(0,0,0,.35); color: #ccc; font-size: .85rem; }
+
+/* ========== Tablet and phone ========== */
+@media (max-width: 800px) {
+  nav { justify-content: flex-end; padding: 14px 18px; gap: 0; }
+  .logo { position: static; margin-right: auto; width: 38px; height: 38px; }
+  .menu-btn {
+    display: block; background: none; border: 2px solid #fff; color: #fff;
+    font-size: 1.3rem; width: 42px; height: 38px; border-radius: 6px; cursor: pointer;
+  }
+  nav a {
+    display: none; position: absolute; left: 0; width: 100%;
+    background: rgba(10,10,20,.96); padding: 16px; text-align: center;
+    font-size: .8rem; border-top: 1px solid #333;
+  }
+  nav.open a { display: block; }
+  nav.open a:nth-of-type(1) { top: 66px; }
+  nav.open a:nth-of-type(2) { top: 116px; }
+  nav.open a:nth-of-type(3) { top: 166px; }
+  nav.open a:nth-of-type(4) { top: 216px; }
+  nav.open a:nth-of-type(5) { top: 266px; }
+
+  section { padding: 100px 6% 50px; min-height: auto; }
+  #home { min-height: 100vh; }
+  .content { flex-direction: column; text-align: center; gap: 30px; }
+  #about .content { flex-direction: column-reverse; }
+  .avatar { width: 220px; }
+
+  .sub { font-size: .9rem; }
+  h3 { font-size: 1.05rem; }
+  .btn { padding: 11px 22px; font-size: .7rem; margin: 8px 6px 0; }
+
+  #skills { gap: 40px; }
+  .skill-row { flex-direction: column; text-align: center; gap: 24px; }
+  .logos { justify-content: center; }
+  .logos img { width: 90px; height: 90px; padding: 14px; }
+
+  .card { padding: 22px; text-align: left; }
+  .tags { justify-content: flex-start; }
+
+  .icons { flex-direction: row; justify-content: center; }
+  .icons a { width: 56px; height: 56px; }
+}
+
+@media (max-width: 380px) {
+  h1 { font-size: 1.6rem; }
+  .logos img { width: 76px; height: 76px; }
+}
